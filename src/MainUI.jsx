@@ -4,10 +4,10 @@ import axios from "axios";
 import Card from "react-bootstrap/Card";
 import { useNavigate } from "react-router-dom";
 import { GoStarFill } from "react-icons/go";
-import Spinner from "react-bootstrap/Spinner";
+
 import { useDispatch } from 'react-redux';
 import { addToCart } from "./Reducer/product_cart";
-import { increment } from "./Reducer/cnt_cart";
+
 
 
 
@@ -18,7 +18,6 @@ export default function MainUI() {
   const [catdata, setcatdata] = useState([]);
   const [products, setProducts] = useState([]); // Kept strictly for storing the products array
   const [activeCategory, setActiveCategory] = useState(""); // Holds selected category slug
-  const [navigating, setnavigating] = useState(false);
 
   // 1. Fetch Categories once on mount
   useEffect(() => {
@@ -48,16 +47,13 @@ export default function MainUI() {
       .catch(function (error) {
         console.log(error);
       });
+
+
   }, [activeCategory]); // Triggers automatically whenever a category is clicked
 
   const dispatch = useDispatch();
 
-  const hanldeBuyNow = (id) => {
-    setnavigating(true);
-    setTimeout(() => {
-      navigate(`/product/${id}`);
-    }, 1200);
-  };
+
 
   const handleAddToCart = (item) => {
     dispatch(addToCart(item));
@@ -70,24 +66,7 @@ export default function MainUI() {
   return (
     <>
       {/* Loader */}
-      {navigating && (
-        <div style={{
-          position: "fixed",
-          top: 0,
-          left: 0,
-          width: "100vw",
-          height: "100vh",
-          backgroundColor: "rgba(255, 255, 255, 0.8)",
-          display: "flex", 
-          flexDirection: "column",
-          justifyContent: "center", 
-          alignItems: "center",
-          zIndex: 9999
-        }}>
-          <Spinner animation="border" variant="secondary" role="status" style={{ width: '3rem', height: '3rem' }} />
-          <h5 className="mt-3 text-secondary">Loading...</h5>
-        </div>
-      )}
+    
 
       <section className="w-100 h-100 bg-beige">
         <div className="w-100 h-100 row mx-0">
